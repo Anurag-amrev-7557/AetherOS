@@ -1,0 +1,869 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   NOTION EDITORIAL + WORKSPACE DESIGN TOKENS (16px ROOT, WCAG AA/AAA)
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Full-Rounded Geometry Scale */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Core Surfaces (Notion Minimal Editorial Light) */
+  --bg-canvas: #ffffff;           /* Main page background */
+  --bg-sidebar: #f6f5f4;          /* Left sidebar warm off-white */
+  --bg-elevated: #ffffff;         /* Popovers, Cmd+K, modals */
+  --bg-surface: #f6f5f4;          /* Editorial onboarding & card surfaces */
+  --bg-subtle: #f6f5f4;           /* Subtle wells */
+  --bg-hover: #efefee;            /* Row hover */
+  --bg-active: #e8e8e6;           /* Selected sidebar item / row */
+  --bg-input: #ffffff;            /* Inputs */
+
+  /* Hairline Borders & Dividers */
+  --border-hairline: #e9e9e7;     /* 1px table gridlines & section dividers */
+  --border-strong: #c9c9c9;       /* Input outlines & button borders */
+
+  /* Typography Ink (WCAG Verified against #FFFFFF and #F6F5F4) */
+  --text-primary: #191919;        /* High-contrast editorial ink */
+  --text-secondary: #5e5d5a;      /* 6.2:1 AA/AAA metadata & headers */
+  --text-muted: #787774;          /* 4.54:1 AA-safe muted label */
+  --text-placeholder: #7c7c7c;    /* 4.1:1+ placeholder */
+  --text-danger: #c42b6c;         /* 5.2:1 AA destructive text */
+  --text-ai: #6d3fa8;             /* 6.8:1 AA AI accent text */
+
+  /* Brand & Interactive Accents (Notion Blue + Editorial Plum) */
+  --accent-primary: #2383e2;      /* Primary workspace 'New' CTA */
+  --accent-hover: #0077d4;
+  --accent-action-bg: #1b6ec2;
+  --accent-action-hover: #0077d4;
+  --accent-text: #1b6ec2;         /* 5.1:1 AA inline blue links */
+  --accent-soft: rgba(35, 131, 226, 0.12);
+  --accent-plum: #553b69;         /* Notion Minimal Editorial plum */
+  --accent-plum-soft: rgba(85, 59, 105, 0.1);
+  --editorial-cta-bg: #191919;    /* Editorial pill CTA */
+  --editorial-cta-fg: #ffffff;
+
+  /* Notion Semantic Property Pills (WCAG AA >= 4.5:1) */
+  --pill-gray-bg: #e3e2e0;        --pill-gray-fg: #32302c;
+  --pill-brown-bg: #eee0da;       --pill-brown-fg: #442a1e;
+  --pill-orange-bg: #fadec9;      --pill-orange-fg: #49290e;
+  --pill-yellow-bg: #fdecc8;      --pill-yellow-fg: #402c1b;
+  --pill-green-bg: #dbeddb;       --pill-green-fg: #1c3829;
+  --pill-blue-bg: #d3e5ef;        --pill-blue-fg: #183347;
+  --pill-purple-bg: #e8deee;      --pill-purple-fg: #412454;
+  --pill-pink-bg: #f5e0e9;        --pill-pink-fg: #4c2337;
+  --pill-red-bg: #ffe2dd;         --pill-red-fg: #5d1715;
+
+  /* 5-Tier World-Standard Elevation Shadows (Light Mode) */
+  --shadow-xs:
+    0 1px 2px rgba(15, 15, 15, 0.06),
+    0 0 0 1px rgba(15, 15, 15, 0.04);
+  --shadow-card:
+    0 0 0 1px rgba(15, 15, 15, 0.05),
+    0 1px 3px rgba(15, 15, 15, 0.04),
+    0 4px 12px rgba(15, 15, 15, 0.05);
+  --shadow-menu:
+    0 0 0 1px rgba(15, 15, 15, 0.05),
+    0 3px 8px rgba(15, 15, 15, 0.06),
+    0 12px 28px -4px rgba(15, 15, 15, 0.11);
+  --shadow-drawer:
+    0 0 0 1px rgba(15, 15, 15, 0.05),
+    12px 0 32px -8px rgba(15, 15, 15, 0.10);
+  --shadow-drawer-right:
+    0 0 0 1px rgba(15, 15, 15, 0.05),
+    -12px 0 32px -8px rgba(15, 15, 15, 0.10);
+  --shadow-modal:
+    0 0 0 1px rgba(15, 15, 15, 0.05),
+    0 10px 28px -6px rgba(15, 15, 15, 0.12),
+    0 28px 64px -12px rgba(15, 15, 15, 0.18);
+  --shadow-popover: var(--shadow-menu);
+
+  /* Backwards-compatible aliases */
+  --aether-bg-canvas: var(--bg-canvas);
+  --aether-bg-sidebar: var(--bg-sidebar);
+  --aether-bg-surface: var(--bg-surface);
+  --aether-bg-popover: var(--bg-elevated);
+  --aether-bg-interactive: var(--bg-hover);
+  --aether-bg-active: var(--bg-active);
+  --aether-border-hairline: var(--border-hairline);
+  --aether-text-primary: var(--text-primary);
+  --aether-text-secondary: var(--text-secondary);
+  --aether-text-muted: var(--text-muted);
+  --aether-accent: var(--accent-primary);
+  --aether-accent-hover: var(--accent-hover);
+  --aether-accent-muted: var(--accent-soft);
+  --aether-success: var(--pill-green-fg);
+  --aether-success-bg: var(--pill-green-bg);
+  --aether-warning: var(--pill-orange-fg);
+  --aether-warning-bg: var(--pill-orange-bg);
+  --aether-rose: var(--pill-pink-fg);
+  --aether-rose-bg: var(--pill-pink-bg);
+  --aether-purple: var(--pill-purple-fg);
+  --aether-purple-bg: var(--pill-purple-bg);
+  --aether-shadow-popover: var(--shadow-popover);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces (Layered Warm Obsidian Charcoal — never #000000) */
+  --bg-canvas: #141416;           /* Main page background */
+  --bg-sidebar: #1b1b1e;          /* Left sidebar charcoal */
+  --bg-elevated: #242429;         /* Popovers, Cmd+K, modals */
+  --bg-surface: #1f1f23;          /* Editorial onboarding & card surfaces */
+  --bg-subtle: #222226;           /* Table headers & subtle wells */
+  --bg-hover: #2c2c32;            /* Row hover */
+  --bg-active: #34343b;           /* Selected sidebar item / row */
+  --bg-input: #19191c;            /* Recessed inputs */
+
+  /* Hairline Borders & Dividers */
+  --border-hairline: rgba(255, 255, 255, 0.09);     /* Crisp 1px translucent border */
+  --border-strong: rgba(255, 255, 255, 0.16);       /* Input outlines & active borders */
+
+  /* Typography Ink (WCAG AA/AAA Verified against #141416, #1B1B1E, #242429, #34343B) */
+  --text-primary: #f2f2f0;        /* 16.2:1 AAA on canvas, 11.1:1 on active */
+  --text-secondary: #c5c5c3;      /* 10.6:1 AAA on canvas, 7.2:1 on active */
+  --text-muted: #a2a2a0;          /* 7.1:1 on canvas, 4.85:1 AA on active */
+  --text-placeholder: #949492;    /* 5.7:1 AA on input */
+  --text-danger: #f472b6;         /* 7.5:1 AAA on canvas, 6.2:1 AA on elevated */
+  --text-ai: #c098f8;             /* 8.1:1 AAA on canvas, 6.7:1 AA on elevated */
+
+  /* Brand & Interactive Accents (WCAG AA #FFFFFF on #1B6EC2 = 5.38:1) */
+  --accent-primary: #1b6ec2;
+  --accent-hover: #155ca6;
+  --accent-action-bg: #1b6ec2;
+  --accent-action-hover: #155ca6;
+  --accent-text: #74b9ff;         /* 8.8:1 AAA on canvas, 6.0:1 AA on active */
+  --accent-soft: rgba(59, 150, 245, 0.22);
+  --accent-plum: #7e5ba0;         /* Dark Mode Editorial plum */
+  --accent-plum-soft: rgba(126, 91, 160, 0.26);
+  --editorial-cta-bg: #f2f2f0;    /* Editorial pill CTA */
+  --editorial-cta-fg: #141416;
+
+  /* Notion Dark Semantic Property Pills (WCAG AA >= 6.5:1) */
+  --pill-gray-bg: #36363c;        --pill-gray-fg: #f2f2f0;
+  --pill-brown-bg: #4a3229;       --pill-brown-fg: #f7e0d6;
+  --pill-orange-bg: #5b3922;      --pill-orange-fg: #ffe2cc;
+  --pill-yellow-bg: #544126;      --pill-yellow-fg: #fdebc8;
+  --pill-green-bg: #223e31;       --pill-green-fg: #d2f0df;
+  --pill-blue-bg: #1e3a4c;        --pill-blue-fg: #d0e9fa;
+  --pill-purple-bg: #3e2d50;      --pill-purple-fg: #ecdcf7;
+  --pill-pink-bg: #522b3d;        --pill-pink-fg: #fad8e7;
+  --pill-red-bg: #56292a;         --pill-red-fg: #fed8d5;
+
+  /* 5-Tier World-Standard Elevation Shadows (Dark Mode + Specular Rim) */
+  --shadow-xs:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 2px 10px rgba(0, 0, 0, 0.36);
+  --shadow-menu:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow-drawer:
+    12px 0 36px -6px rgba(0, 0, 0, 0.58);
+  --shadow-drawer-right:
+    -12px 0 36px -6px rgba(0, 0, 0, 0.58);
+  --shadow-modal:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 64px -12px rgba(0, 0, 0, 0.72);
+  --shadow-popover: var(--shadow-menu);
+
+  /* Backwards-compatible aliases */
+  --aether-bg-canvas: var(--bg-canvas);
+  --aether-bg-sidebar: var(--bg-sidebar);
+  --aether-bg-surface: var(--bg-surface);
+  --aether-bg-popover: var(--bg-elevated);
+  --aether-bg-interactive: var(--bg-hover);
+  --aether-bg-active: var(--bg-active);
+  --aether-border-hairline: var(--border-hairline);
+  --aether-text-primary: var(--text-primary);
+  --aether-text-secondary: var(--text-secondary);
+  --aether-text-muted: var(--text-muted);
+  --aether-accent: var(--accent-primary);
+  --aether-accent-hover: var(--accent-hover);
+  --aether-accent-muted: var(--accent-soft);
+  --aether-success: var(--pill-green-fg);
+  --aether-success-bg: var(--pill-green-bg);
+  --aether-warning: var(--pill-orange-fg);
+  --aether-warning-bg: var(--pill-orange-bg);
+  --aether-rose: var(--pill-pink-fg);
+  --aether-rose-bg: var(--pill-pink-bg);
+  --aether-purple: var(--pill-purple-fg);
+  --aether-purple-bg: var(--pill-purple-bg);
+  --aether-shadow-popover: var(--shadow-popover);
+}
+
+:root,
+[data-density='editorial'] {
+  --prose-font-size: 18px;
+  --prose-max-width: 740px;
+  --db-row-height: 44px;
+}
+
+[data-density='command'] {
+  --prose-font-size: 15px;
+  --prose-max-width: 960px;
+  --db-row-height: 36px;
+}
+
+[data-density='command'] .aether-prosemirror {
+  font-size: 15px;
+}
+
+[data-density='editorial'] .aether-prosemirror {
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   FLUID TYPOGRAPHY SCALE (16px ROOT)
+   ========================================================================== */
+
+:root {
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    'Segoe UI Variable Display', 'Segoe UI', Helvetica, 'Apple Color Emoji',
+    Arial, sans-serif;
+  --font-serif: 'Lyon-Text', Georgia, 'Times New Roman', serif;
+  --font-mono: 'iawriter-mono', 'JetBrains Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  --notion-font-sans: var(--font-sans);
+  --notion-font-serif: var(--font-serif);
+  --notion-font-mono: var(--font-mono);
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.25rem, 4vw, 3.375rem);   /* 36px – 54px */
+  --text-doc-title: clamp(2rem, 2.5vw, 2.5rem);    /* 32px – 40px */
+  --text-db-title: clamp(1.75rem, 2vw, 2rem);      /* 28px – 32px */
+  --text-h2: clamp(1.25rem, 1.5vw, 1.5rem);        /* 20px – 24px */
+  --text-body-lg: 1.125rem;                        /* 18px */
+  --text-body: 1rem;                               /* 16px */
+  --text-ui: 0.9375rem;                            /* 15px */
+  --text-control: 0.875rem;                        /* 14px */
+  --text-caption: 0.8125rem;                       /* 13px */
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+/* ==========================================================================
+   NOTION ERGONOMIC TYPOGRAPHY & COMPONENT CLASSES
+   ========================================================================== */
+
+.notion-display-title {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.notion-doc-title {
+  font-size: var(--text-doc-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.notion-db-title {
+  font-size: var(--text-db-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.notion-h2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.notion-section-label {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.notion-table-header {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.notion-cell-text {
+  font-size: var(--text-ui);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.notion-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.notion-btn-editorial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background-color: var(--editorial-cta-bg);
+  color: var(--editorial-cta-fg);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1;
+  transition: opacity 150ms ease;
+}
+.notion-btn-editorial:hover {
+  opacity: 0.9;
+}
+
+.notion-btn-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-action-bg);
+  color: #ffffff;
+  font-size: var(--text-control);
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 150ms ease;
+}
+.notion-btn-blue:hover {
+  background-color: var(--accent-action-hover);
+}
+.notion-btn-blue:disabled {
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.notion-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: var(--text-control);
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 150ms ease;
+}
+.notion-btn-secondary:hover {
+  background-color: var(--bg-hover);
+}
+
+.notion-input {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: var(--text-ui);
+  line-height: 1.4;
+}
+.notion-input::placeholder {
+  color: var(--text-placeholder);
+}
+.notion-input:focus {
+  border-color: var(--border-strong);
+  outline: none;
+}
+
+.notion-popover-shadow {
+  box-shadow: var(--shadow-popover);
+}
+
+/* TipTap / ProseMirror Notion Editorial Styles */
+.aether-prosemirror {
+  color: var(--text-primary);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  display: flow-root;
+}
+
+.aether-prosemirror.aether-small-text {
+  font-size: var(--text-ui);
+  line-height: 1.55;
+}
+
+.aether-prosemirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-placeholder);
+  pointer-events: none;
+  height: 0;
+}
+
+.aether-prosemirror h1 {
+  font-size: var(--text-doc-title);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror h2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin-top: 1.4rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror p {
+  margin-bottom: 0.45rem;
+}
+
+.aether-prosemirror ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.aether-prosemirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.aether-prosemirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label {
+  position: relative;
+  margin-top: 0.22rem;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label .aether-task-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background-color: transparent;
+  overflow: visible;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label input[type="checkbox"]:hover + .aether-task-checkbox {
+  border-color: var(--accent-primary);
+  background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent);
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label input[type="checkbox"]:active + .aether-task-checkbox {
+  transform: scale(0.9);
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label input[type="checkbox"]:checked + .aether-task-checkbox {
+  background-color: color-mix(in srgb, var(--accent-primary) 11%, transparent);
+  border-color: var(--accent-primary);
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label .aether-task-checkbox svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  overflow: visible;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label .aether-task-checkbox svg path {
+  stroke-dasharray: 1.05;
+  stroke-dashoffset: 1.05;
+  transition:
+    stroke-dashoffset 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    opacity 120ms ease;
+  opacity: 0;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label .aether-task-checkbox svg .aether-check-halo {
+  stroke: var(--bg-canvas, #ffffff);
+  stroke-width: 4.4;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label .aether-task-checkbox svg .aether-check-stroke {
+  stroke: var(--accent-primary);
+  stroke-width: 2.3;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > label input[type="checkbox"]:checked + .aether-task-checkbox svg path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+  transition: color 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li > div > p {
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left 54%;
+  background-size: 0% 1.5px;
+  transition: background-size 360ms cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+}
+
+.aether-prosemirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: var(--text-muted);
+}
+
+.aether-prosemirror ul[data-type="taskList"] li[data-checked="true"] > div > p {
+  background-size: 100% 1.5px;
+}
+
+.aether-prosemirror pre {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 0.85rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-hover);
+  color: var(--pill-red-fg);
+  padding: 0.15em 0.4em;
+  border-radius: var(--radius-xs);
+}
+
+.aether-prosemirror pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.aether-prosemirror blockquote {
+  border-left: 3px solid var(--text-primary);
+  padding-left: 1rem;
+  margin: 0.75rem 0;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror hr {
+  border: none;
+  border-top: 1px solid var(--border-hairline);
+  margin: 1.5rem 0;
+}
+
+.aether-prosemirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  table-layout: fixed;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.aether-prosemirror th,
+.aether-prosemirror td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.65rem;
+  vertical-align: top;
+  text-align: left;
+  min-width: 80px;
+  font-size: 14.5px;
+}
+
+.aether-prosemirror th {
+  background-color: var(--bg-subtle);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.aether-prosemirror td p,
+.aether-prosemirror th p {
+  margin: 0;
+}
+
+/* Vault Reader Prose & Highlight Marks */
+.aether-reader-prose {
+  font-size: var(--text-body-lg);
+  line-height: 1.7;
+}
+
+.aether-reader-prose p {
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+}
+
+.aether-reader-prose h1,
+.aether-reader-prose h2,
+.aether-reader-prose h3 {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.aether-reader-prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aether-reader-prose blockquote {
+  border-left: 3px solid var(--accent-primary);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  color: var(--text-secondary);
+}
+
+.aether-mark {
+  border-radius: 3px;
+  padding: 0.05em 0.15em;
+  color: var(--text-primary);
+}
+
+.aether-mark-indigo {
+  background-color: var(--accent-soft);
+  border-bottom: 1px solid var(--accent-primary);
+}
+
+.aether-mark-emerald {
+  background-color: var(--pill-green-bg);
+  border-bottom: 1px solid var(--pill-green-fg);
+}
+
+.aether-mark-amber {
+  background-color: var(--pill-yellow-bg);
+  border-bottom: 1px solid var(--pill-yellow-fg);
+}
+
+.aether-mark-rose {
+  background-color: var(--pill-pink-bg);
+  border-bottom: 1px solid var(--pill-pink-fg);
+}
+
+.aether-mention {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--accent-soft);
+  color: var(--accent-text);
+  padding: 0.05em 0.35em;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+.aether-wikilink {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--bg-hover);
+  border-bottom: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  padding: 0.05em 0.35em;
+  font-size: 0.92em;
+  font-weight: 500;
+}
+
+/* Remote Yjs Collaboration Cursor & Selection */
+.collaboration-cursor__caret,
+.collaboration-carets__caret {
+  position: relative;
+  margin-left: -1px;
+  margin-right: -1px;
+  border-left: 2px solid currentColor;
+  word-break: normal;
+  pointer-events: none;
+}
+
+.collaboration-cursor__label,
+.collaboration-carets__label {
+  position: absolute;
+  top: -1.45em;
+  left: -2px;
+  padding: 1px 7px;
+  border-radius: 8px 8px 8px 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #191919;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Full-Rounded Theme Scrollbars & Accessible Focus Rings */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible,
+[contenteditable='true']:focus,
+[contenteditable='true']:focus-visible {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 2px;
+}
+
+/* Global smooth gliding caret */
+[data-smooth-caret='on'],
+[data-smooth-caret='on'] * {
+  caret-color: transparent !important;
+}
+
+@keyframes aether-caret-blink {
+  0%,
+  42% {
+    opacity: 1;
+  }
+  52%,
+  92% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.aether-smooth-caret {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1.75px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, height, opacity;
+}
+
+.aether-smooth-caret-idle {
+  animation: aether-caret-blink 1.06s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}

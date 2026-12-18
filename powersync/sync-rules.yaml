@@ -1,0 +1,14 @@
+bucket_definitions:
+  user_workspace:
+    parameters: SELECT token_parameters.user_id AS user_id
+    data:
+      - SELECT id, user_id, type, title, content, properties, pinned, archived, created_at, updated_at, deleted_at
+        FROM objects
+        WHERE user_id = bucket.user_id
+      - SELECT id, user_id, source_id, target_id, relation_type, metadata, created_at
+        FROM edges
+        WHERE user_id = bucket.user_id
+      - SELECT id, user_id, task_id, title, start_at, end_at, created_at, updated_at,
+          external_provider_id, external_etag, external_calendar_id, sync_origin, last_synced_at
+        FROM time_blocks
+        WHERE user_id = bucket.user_id

@@ -1,0 +1,32 @@
+.studio-writing .tableWrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.studio-writing table :is(td, th) {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.studio-writing .column-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -2px;
+  width: 4px;
+  background: var(--accent-primary);
+  pointer-events: none;
+  z-index: 2;
+}
+.studio-writing.resize-cursor { cursor: col-resize; }
+.studio-writing .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent-primary) 15%, transparent);
+  pointer-events: none;
+}
+.studio-writing :is(ul, ol) ul:not([data-type="taskList"]) { list-style-type: circle; }
+.studio-writing ol ol { list-style-type: lower-alpha; }
+.studio-writing ol ol ol { list-style-type: lower-roman; }
+.studio-writing ul[data-type="taskList"] li:not([data-type="taskItem"]) { display: list-item; }
+.studio-writing li :is(ul, ol) { margin-bottom: 0.25rem; }
+.studio-writing [data-checked="true"] .aether-task-content [data-checked="false"] { color: var(--text-primary); }

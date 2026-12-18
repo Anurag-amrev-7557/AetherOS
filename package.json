@@ -1,0 +1,20 @@
+{
+  "name": "aether-os",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@aether/web run dev",
+    "build": "npm run build --workspace=@aether/shared && npm run build --workspace=@aether/web && npm run build --workspace=@aether/worker",
+    "typecheck": "npm run typecheck --workspace=@aether/shared && npm run typecheck --workspace=@aether/web && npm run typecheck --workspace=@aether/worker",
+    "lint": "npm run lint --workspace=@aether/shared && npm run lint --workspace=@aether/web && npm run lint --workspace=@aether/worker",
+    "test": "npm run test --workspace=@aether/web",
+    "check:architecture": "node scripts/check-modularity.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,1 @@
+export { useSupertags } from './useSupertags';
